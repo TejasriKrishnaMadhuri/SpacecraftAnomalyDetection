@@ -1,0 +1,54 @@
+﻿# Python environments
+.venv/
+venv/
+env/
+ENV/
+
+# Python cache and compiled files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Streamlit
+.streamlit/secrets.toml
+
+# Environment and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Raw and generated datasets
+data/raw/
+data/processed/
+data/interim/
+
+# Generated model outputs and temporary experiments
+*.tmp
+*.log
+
+# Backups and dated working copies
+*.before_*
+*.backup_*
+*.bak
+
+# Temporary project inspection files
+phase6_remaining_inspection.txt
+_apply_final_ui_fixes.py
+_optimize_dashboard_images.py
+_patch_temporal_performance.py
+_repair_temporal_cache.py
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+assets/nasa_missions/
+
+app/static/
