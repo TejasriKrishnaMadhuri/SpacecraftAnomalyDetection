@@ -355,17 +355,18 @@ a:hover {
 CHANNEL_METRICS = DL / "deep_learning_channel_metrics.csv"
 OVERALL_METRICS = DL / "deep_learning_overall_metrics.csv"
 
-required = [
-    CHANNEL_METRICS,
-    OVERALL_METRICS,
-    DL / "test_scores",
-    LABELS,
-    RAW_TEST,
-]
+# Public dashboard copies are used only when local research data is absent.
+if not CHANNEL_METRICS.exists():
+    CHANNEL_METRICS = ROOT / "reports/dashboard_data/deep_learning_channel_metrics.csv"
 
-missing = [str(path) for path in required if not path.exists()]
+if not OVERALL_METRICS.exists():
+    OVERALL_METRICS = ROOT / "reports/dashboard_data/deep_learning_overall_metrics.csv"
+
+required = [CHANNEL_METRICS, OVERALL_METRICS]
+missing = [str(path) for path in required if not path.is_file()]
+
 if missing:
-    st.error("Required project artifacts are missing.")
+    st.error("Dashboard evaluation metrics are unavailable.")
     st.write(missing)
     st.stop()
 
@@ -838,6 +839,27 @@ with page_slot.container():
     elif page == "Temporal investigation":
         st.header("Temporal investigation")
     
+        temporal_requirements = [
+            DL / "test_scores",
+            LABELS,
+            RAW_TEST,
+        ]
+        unavailable = [
+            str(path.relative_to(ROOT))
+            for path in temporal_requirements
+            if not path.exists()
+        ]
+
+        if unavailable:
+            st.warning("Temporal investigation is unavailable in this public deployment.")
+            st.info(
+                "Per-channel score arrays, processed labels, and raw test telemetry "
+                "are intentionally excluded from the public repository. "
+                "The complete temporal investigation remains available in the local "
+                "research environment."
+            )
+            st.stop()
+
         available = load_available_temporal_channels(
             str(DL / "test_scores"),
             str(LABELS),
